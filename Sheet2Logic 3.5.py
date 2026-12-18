@@ -1,7 +1,8 @@
 #모듈 불러오기
-from os import system, listdir
-import sys
-system("cls")
+from os import listdir, name as os_name
+from subprocess import run
+from sys import exit
+run("cls" if os_name == "nt" else "clear", shell=True)
 
 #입력받은 값이 범위 내의 실수이면 해당 수 반환, 아니면 기본값 반환
 def is_float(value, default = 0, no_negative = 0) :
@@ -353,6 +354,5 @@ while True: #제대로 된 입력이 들어올 때까지 반복
 print("\n성공적으로 저장되었습니다!")
 print(f"{len(process)+1}개의 프로세서를 각각 {block_num}개의 노트블록과 메모리에 연결하세요.")
 input("Enter를 눌러 종료합니다... ")
-system("cls")
-
-sys.exit(0)
+run("cls" if os_name == "nt" else "clear", shell=True)
+exit(0)
