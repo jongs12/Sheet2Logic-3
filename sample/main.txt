@@ -1,0 +1,56 @@
+100
+!악기 harp
+
+## Twinkle, twinkle, little star
+도4 1
+도4 1
+솔4 1
+솔4 1
+라4 1
+라4 1
+솔4 2
+
+## How I wonder what you are
+파4 1
+파4 1
+미4 1
+미4 1
+레4 1
+레4 1
+도4 2
+
+## Up above the world so high
+솔4 1
+솔4 1
+파4 1
+파4 1
+미4 1
+미4 1
+레4 2
+
+## Like a diamond in the sky
+솔4 1
+솔4 1
+파4 1
+파4 1
+미4 1
+미4 1
+레4 2
+
+## Twinkle, twinkle, little star
+도4 1
+도4 1
+솔4 1
+솔4 1
+라4 1
+라4 1
+솔4 2
+
+## How I wonder what you are
+파4 1
+파4 1
+미4 1
+미4 1
+레4 1
+레4 1
+도4 2

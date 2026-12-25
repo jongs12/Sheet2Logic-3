@@ -1,0 +1,1 @@
+scoreboard objectives add jongs.noteblock.time dummy

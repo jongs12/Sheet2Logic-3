@@ -1,0 +1,64 @@
+{
+  "type": "minecraft:multi_action",
+  "title": "Music Channel Menu",
+  "can_close_with_escape": true,
+  "pause": false,
+  "inputs": [
+    {
+      "type": "minecraft:text",
+      "key": "title",
+      "label": "Name of the Music",
+      "initial": "sample",
+      "max_length": 64
+    }
+  ],
+  "after_action": "close",
+  "actions": [
+    {
+      "label": {
+        "text": "Play Music",
+        "color": "green"
+      },
+      "action": {
+        "type": "dynamic/run_command",
+        "template": "function jongs:noteblock/control/play {title:$(title)}"
+      }
+    },
+    {
+      "label": {
+        "text": "Stop Music",
+        "color": "red"
+      },
+      "action": {
+        "type": "run_command",
+        "command": "function jongs:noteblock/control/stop"
+      }
+    },
+    {
+      "label": {
+        "text": "Join Channel",
+        "color": "gold"
+      },
+      "action": {
+        "type": "run_command",
+        "command": "function jongs:noteblock/control/join"
+      }
+    },
+    {
+      "label": {
+        "text": "Leave Channel",
+        "color": "light_purple"
+      },
+      "action": {
+        "type": "run_command",
+        "command": "function jongs:noteblock/control/leave"
+      }
+    }
+  ],
+  "columns": 1,
+  "exit_action": {
+    "label": {
+      "translate": "gui.cancel"
+    }
+  }
+}
