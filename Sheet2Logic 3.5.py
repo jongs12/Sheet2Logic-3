@@ -1,7 +1,8 @@
 #모듈 불러오기
-from os import system, listdir
-import sys
-system("cls")
+from os import listdir, name as os_name
+from subprocess import run
+from sys import exit
+run("cls" if os_name == "nt" else "clear", shell=True)
 
 #입력받은 값이 범위 내의 실수이면 해당 수 반환, 아니면 기본값 반환
 def is_float(value, default = 0, no_negative = 0) :
@@ -151,8 +152,8 @@ for file in files :
                 note_octave += int(is_float(line[0][-1], default = 4))
                 #한 자리 수가 아니면 4로 처리
                 
-                act[1] = f"{note_octave-1}.{note_pitch:0>2}" #최종 피치 설정
-                note_in_range = ((float(act[1]) >= 0) and (float(act[1]) < 7)) #피치 범위
+                act[1] = f"{note_octave-1}.{note_pitch:0>2}" #피치값 결정
+                note_in_range = ((float(act[1]) >= 0) and (float(act[1]) < 7)) #피치 범위 제한
 
                 #피치가 범위 내일 경우 추가
                 if is_looping and note_in_range :
@@ -353,6 +354,5 @@ while True: #제대로 된 입력이 들어올 때까지 반복
 print("\n성공적으로 저장되었습니다!")
 print(f"{len(process)+1}개의 프로세서를 각각 {block_num}개의 노트블록과 메모리에 연결하세요.")
 input("Enter를 눌러 종료합니다... ")
-system("cls")
-
-sys.exit(0)
+run("cls" if os_name == "nt" else "clear", shell=True)
+exit(0)
