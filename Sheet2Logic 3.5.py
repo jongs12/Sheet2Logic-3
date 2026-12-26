@@ -198,8 +198,8 @@ for file in files :
             elif line[0][0] == "#" :
                 try:
                     if line[0][1] == "#" : #두 번째 글자도 "#"이면
-                        chars = " ".join(line)
-                        act = ["print", chars[2:36].strip(), beat] #print 추가
+                        chars = " ".join(line)[2: ]
+                        act = ["print", chars.strip()[0:34], beat] #print 추가
                         if is_looping : loop.append(act) #추가
                         else : intro.append(act)
                 except: pass
