@@ -1,0 +1,1 @@
+$return run tellraw @a[tag=jongs.noteblock.listening] {"text":"$(string)","color":"aqua"}

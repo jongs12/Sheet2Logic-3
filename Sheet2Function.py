@@ -69,9 +69,7 @@ while True: #제대로 된 입력이 들어올 때까지 반복
             print("해당 경로에 txt 파일이 존재하지 않습니다. 다시 입력해 주세요.")
             continue
 
-        #이상 없음
-        folder = folder[0:32] #폴더 이름을 곡의 제목으로 설정(32자 제한)
-        break
+        break #이상 없음
         
 note_name = ["도", "레", "미", "파", "솔", "라", "시"] #계이름 리스트
 note_code = [0, 2, 4, 5, 7, 9, 11] #계이름에 대응하는 값
@@ -197,8 +195,8 @@ for file in files :
             elif line[0][0] == "#" :
                 try:
                     if line[0][1] == "#" : #두 번째 글자도 "#"이면
-                        chars = " ".join(line)
-                        act = ["print", chars[2:36].strip(), beat] #print 추가
+                        chars = " ".join(line)[2: ]
+                        act = ["print", chars.strip(), beat] #print 추가
                         if is_looping : loop.append(act) #추가
                         else : intro.append(act)
                 except: pass
@@ -262,7 +260,9 @@ for I in range(len(total_sheet)) :
         inst_preset[str(total_sheet[I][3])] = ("block.note_block." if (total_sheet[I][1] in inst_list) else "") + total_sheet[I][1]
 
     elif total_sheet[I][0] == "print" : #내용 출력
-        process.append({"print":1, "string":total_sheet[I][1], "beat":round(beat)})
+        command = 2 if total_sheet[I][1][0] == "/" else 1
+        if command == 2 : total_sheet[I][1] = total_sheet[I][1][1: ]
+        process.append({"print":command, "string":total_sheet[I][1], "beat":round(beat)})
 
 #각 페이지를 파일로 저장하기
 print("함수를 저장할 파일의 이름 또는 경로를 입력하세요. 비어있으면 기본 경로를 사용합니다.")
@@ -277,7 +277,7 @@ while True: #제대로 된 입력이 들어올 때까지 반복
     else : #슬래시가 있음
         folder_full = folder[ : -1] #입력한 그대로
     folder_full = "\\".join(folder_full).rstrip("\\") #폴더 경로를 문자열로
-    folder = "_".join(cut_extension(folder[-1]).split()).lower()
+    folder = "_".join(cut_extension(folder[-1]).split()).lower()[0:64]
 
     try:
         files = listdir(folder_full) #폴더가 존재하는지 확인

@@ -1,13 +1,13 @@
 {
   "type": "minecraft:multi_action",
-  "title": "Music Channel Menu",
+  "title": "음악 메뉴",
   "can_close_with_escape": true,
   "pause": false,
   "inputs": [
     {
       "type": "minecraft:text",
       "key": "title",
-      "label": "Name of the Music",
+      "label": "음악 제목 입력:",
       "initial": "sample",
       "max_length": 64
     }
@@ -16,9 +16,10 @@
   "actions": [
     {
       "label": {
-        "text": "Play Music",
+        "text": "Play",
         "color": "green"
       },
+      "tooltip": "위 입력란에 작성한 음악 함수를 실행합니다.",
       "action": {
         "type": "dynamic/run_command",
         "template": "function jongs:noteblock/control/play {title:$(title)}"
@@ -26,9 +27,10 @@
     },
     {
       "label": {
-        "text": "Stop Music",
+        "text": "Stop",
         "color": "red"
       },
+      "tooltip": "재생 중이던 음악을 완전히 중단합니다.",
       "action": {
         "type": "run_command",
         "command": "function jongs:noteblock/control/stop"
@@ -36,9 +38,10 @@
     },
     {
       "label": {
-        "text": "Join Channel",
-        "color": "gold"
+        "text": "Join",
+        "color": "blue"
       },
+      "tooltip": "음악이 재생되는 채널에 참여합니다.",
       "action": {
         "type": "run_command",
         "command": "function jongs:noteblock/control/join"
@@ -46,9 +49,10 @@
     },
     {
       "label": {
-        "text": "Leave Channel",
-        "color": "light_purple"
+        "text": "Leave",
+        "color": "dark_purple"
       },
+      "tooltip": "음악이 재생되는 채널에서 빠져나옵니다.",
       "action": {
         "type": "run_command",
         "command": "function jongs:noteblock/control/leave"
