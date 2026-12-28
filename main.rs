@@ -217,15 +217,9 @@ fn main() {
                 let last_char = first_word.chars().last().unwrap_or('4');
                 let mut note_octave = last_char.to_string().parse::<i64>().unwrap_or(4);
 
-                while !(0..=11).contains(&note_pitch) {
-                    if note_pitch < 0 {
-                        note_pitch += 12;
-                        note_octave -= 1;
-                    } else {
-                        note_pitch -= 12;
-                        note_octave += 1;
-                    }
-                }
+                let octave_shift = note_pitch.div_euclid(12);
+                note_pitch = note_pitch.rem_euclid(12);
+                note_octave += octave_shift;
 
                 let pitch = format!("{}.{:0>2}", note_octave - 1, note_pitch);
                 let note_in_range = pitch
